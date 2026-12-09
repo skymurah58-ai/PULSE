@@ -53,7 +53,7 @@ class MainActivity : Activity() {
         val top = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL; setPadding(dp(14), dp(10), dp(14), dp(8)); setBackgroundColor(Color.rgb(247,248,250)) }
         val brand = TextView(this).apply { text = "PULSE"; textSize = 19f; letterSpacing = .16f; setTextColor(Color.rgb(25,30,36)); setTypeface(null, android.graphics.Typeface.BOLD); setPadding(0,0,dp(10),0) }
         address = EditText(this).apply {
-            hint = "Search or enter website"; textSize = 14f; singleLine = true
+            hint = "Search or enter website"; textSize = 14f; setSingleLine(true)
             imeOptions = EditorInfo.IME_ACTION_GO
             setPadding(dp(14), 0, dp(12), 0)
             setTextColor(Color.rgb(30,35,40)); setHintTextColor(Color.GRAY)
@@ -164,7 +164,7 @@ class MainActivity : Activity() {
         val tiles = (listOf("https://www.google.com" to "Google", "https://www.youtube.com" to "YouTube", "https://www.wikipedia.org" to "Wikipedia", "https://www.instagram.com" to "Instagram") + bookmarks.map { it to Uri.parse(it).host.orEmpty() }).distinctBy { it.first }
         val html = """<!doctype html><html><head><meta name='viewport' content='width=device-width,initial-scale=1'><style>
         *{box-sizing:border-box}body{margin:0;background:#f7f8fa;color:#20252b;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;padding:13vh 22px 32px}.brand{font-size:34px;font-weight:750;letter-spacing:5px;text-align:center;margin-bottom:8px}.tag{text-align:center;color:#8b929b;font-size:13px;margin-bottom:34px}.search{display:flex;background:white;border:1px solid #e7eaee;border-radius:18px;padding:15px 17px;box-shadow:0 8px 28px #17202a0a}.search input{border:0;outline:0;width:100%;font-size:15px;color:#20252b}.title{font-size:12px;color:#8b929b;letter-spacing:1.3px;margin:34px 0 15px}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.tile{background:white;border:1px solid #edf0f3;border-radius:16px;padding:15px 4px;text-align:center;color:#424951;text-decoration:none;font-size:11px;overflow:hidden}.dot{width:35px;height:35px;border-radius:12px;background:#f0f2f5;margin:0 auto 9px;display:grid;place-items:center;font-size:16px;font-weight:650;color:#333}.foot{text-align:center;color:#b0b5bc;font-size:11px;margin-top:45px}
-        </style></head><body><div class='brand'>PULSE</div><div class='tag'>A calmer way to explore the web.</div><form class='search' onsubmit='location.href="https://www.google.com/search?q="+encodeURIComponent(q.value);return false'><input id='q' placeholder='Search or enter website' autocomplete='off'></form><div class='title'>FAVORITES</div><div class='grid'>""" + tiles.joinToString("") { (u, n) -> "<a class='tile' href='$u'><div class='dot'>${n.take(1).uppercase()}</div>${n}</a>" } + "</div><div class='foot'>Simple by design · PULSE Browser</div></body></html>"""
+        </style></head><body><div class='brand'>PULSE</div><div class='tag'>A calmer way to explore the web.</div><form class='search' onsubmit='location.href="https://www.google.com/search?q="+encodeURIComponent(q.value);return false'><input id='q' placeholder='Search or enter website' autocomplete='off'></form><div class='title'>FAVORITES</div><div class='grid'>""" + tiles.joinToString("") { (u, n) -> "<a class='tile' href='$u'><div class='dot'>${n.take(1).uppercase()}</div>${n}</a>" } + "</div><div class='foot'>Simple by design · PULSE Browser</div></body></html>"
         currentWeb()?.loadDataWithBaseURL("https://pulse.local/", html, "text/html", "UTF-8", null)
         address.setText("")
     }
@@ -179,7 +179,7 @@ class MainActivity : Activity() {
 
     private fun saveHistory(url: String) {
         val old = prefs.getStringSet("history", emptySet())?.toMutableSet() ?: mutableSetOf()
-        old.add(url); prefs.edit().putStringSet("history", old.takeLast(100).toSet()).apply()
+        old.add(url); prefs.edit().putStringSet("history", old.toList().takeLast(100).toSet()).apply()
     }
 
 
